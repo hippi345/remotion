@@ -532,6 +532,7 @@ export const importAssets = async ({
 
 				if (!svgInserted) {
 					notifyAddedStaticFiles();
+					notifyUnsupportedFiles(unsupportedFiles);
 					return;
 				}
 
@@ -582,6 +583,7 @@ export const importAssets = async ({
 
 			if (!inserted) {
 				notifyAddedStaticFiles();
+				notifyUnsupportedFiles(unsupportedFiles);
 				return;
 			}
 		}
@@ -589,6 +591,7 @@ export const importAssets = async ({
 		notifyAddedStaticFiles();
 		notifyUnsupportedFiles(unsupportedFiles);
 	} catch (error) {
+		notifyUnsupportedFiles(unsupportedFiles);
 		showNotification(
 			`Could not add asset: ${
 				error instanceof Error ? error.message : String(error)
